@@ -1,6 +1,17 @@
 # Retail AI Agent
 
-A multi-agent AI assistant for retail businesses, built on LangChain/LangGraph, with a FastAPI backend and a React frontend. It routes natural-language questions to specialized agents for inventory, sales, reporting, and (human-approved) database actions.
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-multi--agent-1C3C3C)](https://www.langchain.com/langgraph)
+[![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-frontend-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+A multi-agent AI assistant for retail businesses. A Supervisor agent routes natural-language questions to specialized agents for inventory, sales, reporting, and human-approved database actions — built on LangChain/LangGraph, with a FastAPI backend and a React frontend.
+
+<!--
+  Add a screenshot or short GIF of the app running here. Example once you have one:
+  ![Retail AI Agent demo](docs/demo.gif)
+-->
 
 ## Features
 
@@ -11,7 +22,7 @@ A multi-agent AI assistant for retail businesses, built on LangChain/LangGraph, 
   - **Action Agent** — updates prices, stock, or products, gated behind a human-in-the-loop approval step
 - **Human-in-the-loop approvals** — any database write pauses for explicit approval, with an editable review card before it runs
 - **Live Insights** — a dashboard panel backed by real, direct SQL queries (top suppliers, sales overview with trend, inventory snapshot) — not mocked data
-- **Streaming-style chat UI** with markdown-formatted responses
+- **Markdown-formatted chat responses** with a streaming-style typewriter effect
 - **Dark and light themes**, persisted across sessions
 - Built on the Northwind sample retail database (SQLite)
 
@@ -39,7 +50,7 @@ Retail-AI-Agent/
 
 - Python 3.10+
 - Node.js 18+
-- An OpenAI API key
+- An OpenAI API key (https://platform.openai.com/api-keys) — required, the agents won't respond without one
 
 ### Backend
 
@@ -55,13 +66,13 @@ cd Retail-AI-Agent/frontend
 npm install
 npm run dev
 
-Open http://localhost:5173
+Then open the URL Vite prints (usually http://localhost:5173).
 
 ## Architecture notes
 
 - The Supervisor is the only agent the user talks to directly; it routes every request to exactly one specialist tool and returns that tool's response unchanged.
 - The Action Agent proposes a database change (tool + arguments) without executing it. The Supervisor's own graph pauses via LangGraph's interrupt() until a human approves, edits, or rejects the change — only then does it run.
-- Live Insights bypasses the LLM entirely for dashboard widgets — direct SQL queries keep the dashboard fast and cheap to refresh.
+- Live Insights bypasses the LLM entirely for dashboard widgets — direct SQL queries keep the dashboard fast and cheap to refresh, and don't require an API key to view.
 
 ## API endpoints
 
@@ -69,7 +80,7 @@ Method   Path                 Description
 GET      /api/health          Health check
 POST     /api/chat            Send a message, get a routed response
 POST     /api/chat/resume     Approve/reject/edit a pending database action
-GET      /api/insights        Live dashboard data (suppliers, sales, inventory)
+GET      /api/insights        Live dashboard data (suppliers, sales, inventory) — no API key required
 
 ## Deployment
 
@@ -80,6 +91,7 @@ GET      /api/insights        Live dashboard data (suppliers, sales, inventory)
 
 - insert_product requires numeric supplier_id/category_id — the Action Agent can't resolve a supplier or category name to its ID on its own yet.
 - The free tiers of most hosting platforms spin down after inactivity, causing a slow first request.
+- Requires your own OpenAI API key — there's no bundled or shared key, by design.
 
 ## License
 
