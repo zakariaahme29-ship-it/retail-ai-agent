@@ -1,0 +1,587 @@
+/* ======================================================
+   Retail AI Agent — Dark "Neon" Design Tokens
+   Near-black canvas, soft aurora glow behind the hero,
+   glass panels, one accent color per agent used
+   consistently across KPI cards, status chips, activity
+   feed, timeline and Live Insights.
+====================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root {
+    --bg-void: #07070c;
+    --bg-void-2: #0c0c16;
+
+    --panel-bg: rgba(255, 255, 255, .045);
+    --panel-bg-strong: rgba(255, 255, 255, .065);
+    --border: rgba(255, 255, 255, .09);
+    --border-soft: rgba(255, 255, 255, .06);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-md: 0 20px 50px rgba(0, 0, 0, .45);
+
+    --text-primary: #f4f5f7;
+    --text-secondary: #9aa1b0;
+    --text-muted: #6b7280;
+
+    --accent-supervisor: #818cf8;
+    --accent-inventory: #2dd4bf;
+    --accent-sales: #fbbf24;
+    --accent-report: #fb7185;
+    --accent-action: #f87171;
+    --accent-positive: #4ade80;
+
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+}
+
+html, body, [class*="css"] {
+    font-family: "Inter", sans-serif;
+    color: var(--text-primary);
+}
+
+/* ===========================
+   Background — void + aurora glow
+=========================== */
+
+.stApp {
+    background: var(--bg-void);
+    position: relative;
+}
+
+.stApp::before {
+    content: "";
+    position: fixed;
+    top: -10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 900px;
+    max-height: 900px;
+    background:
+        radial-gradient(circle at 30% 30%, rgba(129, 140, 248, .28), transparent 55%),
+        radial-gradient(circle at 65% 55%, rgba(45, 212, 191, .18), transparent 55%),
+        radial-gradient(circle at 45% 75%, rgba(251, 146, 60, .16), transparent 55%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stApp::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 20% 0%,
+        var(--bg-void-2) 0%,
+        var(--bg-void) 60%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.block-container {
+    padding-top: 2.25rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+    padding-bottom: 2rem;
+    max-width: 1450px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Force readable text everywhere in the main canvas.
+   Streamlit 1.5x's main-area wrapper is
+   [data-testid="stMain"] (the old ".main" class doesn't
+   exist anymore). !important beats Streamlit's own theme
+   stylesheet, which loads after ours. */
+
+[data-testid="stMain"],
+[data-testid="stMain"] p,
+[data-testid="stMain"] span,
+[data-testid="stMain"] label,
+[data-testid="stMain"] li,
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] h4,
+[data-testid="stMarkdownContainer"],
+[data-testid="stHeading"] {
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stMain"] [data-testid="stCaptionContainer"],
+[data-testid="stMain"] .stCaption {
+    color: var(--text-secondary) !important;
+}
+
+/* ===========================
+   Eyebrow / header
+=========================== */
+
+.rai-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent-supervisor) !important;
+    margin-bottom: 4px;
+}
+
+.rai-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--text-primary) !important;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.rai-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary) !important;
+    margin-top: 6px;
+}
+
+/* ===========================
+   Cards (Streamlit bordered containers) — glass panels
+=========================== */
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--panel-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(18px);
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] > div {
+    padding: 6px 4px;
+}
+
+/* ===========================
+   KPI cards
+=========================== */
+
+.rai-kpi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 4px;
+}
+
+.rai-kpi-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rai-kpi-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.rai-kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary) !important;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin: 0 0 2px 0;
+}
+
+.rai-kpi-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary) !important;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* ===========================
+   Sidebar
+=========================== */
+
+section[data-testid="stSidebar"] {
+    background: var(--bg-void-2);
+    border-right: 1px solid var(--border-soft);
+}
+
+section[data-testid="stSidebar"] * {
+    color: var(--text-primary);
+}
+
+section[data-testid="stSidebar"] .rai-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0 2px 0;
+}
+
+section[data-testid="stSidebar"] .rai-brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-supervisor), var(--accent-inventory));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+section[data-testid="stSidebar"] .rai-brand-badge svg {
+    width: 18px;
+    height: 18px;
+    stroke: white;
+}
+
+section[data-testid="stSidebar"] .rai-brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary) !important;
+}
+
+section[data-testid="stSidebar"] .rai-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted) !important;
+    margin: 2px 0 6px 0;
+}
+
+section[data-testid="stSidebar"] .rai-field {
+    font-size: 13.5px;
+    color: var(--text-secondary) !important;
+    margin-bottom: 2px;
+}
+
+section[data-testid="stSidebar"] .rai-field b {
+    color: var(--text-primary) !important;
+}
+
+section[data-testid="stSidebar"] code {
+    color: var(--accent-supervisor);
+    background: rgba(129, 140, 248, .12);
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.stButton > button {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--accent-supervisor);
+    color: #0b0b12;
+    font-weight: 700;
+    transition: .2s;
+    box-shadow: var(--shadow-sm);
+}
+
+.stButton > button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+.stTextInput input, textarea {
+    border-radius: var(--radius-sm) !important;
+    background: var(--panel-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ===========================
+   Chat
+=========================== */
+
+[data-testid="stChatMessage"] {
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(14px);
+}
+
+[data-testid="stChatInput"] {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--panel-bg-strong);
+}
+
+[data-testid="stChatInput"] textarea {
+    color: var(--text-primary) !important;
+}
+
+/* ===========================
+   Status badges (agent chips)
+=========================== */
+
+.rai-agent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 2px;
+}
+
+.rai-agent-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--text-primary) !important;
+}
+
+.rai-agent-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+}
+
+.rai-agent-dot.pulse {
+    box-shadow: 0 0 0 0 currentColor;
+    animation: rai-pulse 1.4s infinite;
+}
+
+@keyframes rai-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(129, 140, 248, .5); }
+    70%  { box-shadow: 0 0 0 8px rgba(129, 140, 248, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0); }
+}
+
+.rai-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 999px;
+    letter-spacing: .02em;
+}
+
+/* ===========================
+   Activity feed items
+=========================== */
+
+.rai-activity-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.rai-activity-item:last-child {
+    border-bottom: none;
+}
+
+.rai-activity-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex: none;
+}
+
+.rai-activity-agent {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary) !important;
+}
+
+.rai-activity-msg {
+    font-size: 12.5px;
+    color: var(--text-secondary) !important;
+}
+
+.rai-activity-time {
+    font-size: 11px;
+    color: var(--text-muted) !important;
+    font-family: "IBM Plex Mono", monospace;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* ===========================
+   Timeline
+=========================== */
+
+.rai-timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 4px 2px;
+}
+
+.rai-timeline-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 10px;
+}
+
+.rai-timeline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-supervisor);
+    margin-top: 5px;
+}
+
+.rai-timeline-connector {
+    width: 1.5px;
+    flex: 1;
+    background: var(--border);
+    margin: 2px 0;
+    min-height: 18px;
+}
+
+.rai-timeline-step {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary) !important;
+}
+
+.rai-timeline-time {
+    font-size: 11px;
+    color: var(--text-muted) !important;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+/* ===========================
+   Live Insights panel
+=========================== */
+
+.rai-insight-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+
+.rai-insight-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary) !important;
+}
+
+.rai-insight-refresh {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--accent-positive);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.rai-insight-refresh .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-positive);
+    animation: rai-pulse 1.6s infinite;
+}
+
+.rai-insight-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+}
+
+.rai-insight-table td {
+    padding: 5px 0;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.rai-insight-table tr:last-child td {
+    border-bottom: none;
+}
+
+.rai-insight-table td.rank {
+    color: var(--text-muted);
+    width: 20px;
+}
+
+.rai-insight-table td.name {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.rai-insight-table td.value {
+    text-align: right;
+    color: var(--text-primary);
+    font-weight: 700;
+    font-family: "IBM Plex Mono", monospace;
+    white-space: nowrap;
+}
+
+.rai-insight-big {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 6px 0 0 0;
+}
+
+.rai-insight-change {
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: 8px;
+}
+
+.rai-insight-change.up { color: var(--accent-positive); }
+.rai-insight-change.down { color: var(--accent-action); }
+
+.rai-insight-caption {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.rai-insight-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.rai-insight-stat-value {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.rai-insight-stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+.rai-sparkline {
+    margin-top: 8px;
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.25); }
+
+/* ===========================
+   Headings
+=========================== */
+
+h2 { font-size: 17px; font-weight: 700; color: var(--text-primary) !important; }
+h3 { font-size: 15px; font-weight: 700; color: var(--text-primary) !important; }
+
+hr { margin-top: 8px; margin-bottom: 8px; border-color: var(--border-soft); }
